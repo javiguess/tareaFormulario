@@ -1,0 +1,27 @@
+type User @table {
+  displayName: String!
+  email: String!
+  photoUrl: String
+}
+
+type Course @table {
+  user: User
+  name: String!
+  code: String!
+  description: String
+}
+
+type Assignment @table {
+  course: Course
+  title: String!
+  dueDate: Timestamp!
+  isCompleted: Boolean!
+  description: String
+}
+
+type Note @table {
+  course: Course
+  assignment: Assignment
+  content: String!
+  createdAt: Timestamp!
+}

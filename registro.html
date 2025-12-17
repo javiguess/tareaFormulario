@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro</title>
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script defer src="js/forms.js" type="module"></script>
+  <script defer src="js/firebase.js" type="module"></script>
+
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="img/HTML.png" alt="Logo">
+      </div>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="form-container">
+      <form id="registroForm" class="form-card">
+        <h2>Registro de usuario</h2>
+
+        <label for="nombre">Nombre de usuario</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" name="direccion">
+
+        <label for="nacimiento">Año de nacimiento</label>
+        <input type="number" id="nacimiento" name="nacimiento" min="1900" max="2025">
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+
+        <label for="password">Contraseña</label>
+        <div class="password-field">
+          <input type="password" id="password" name="password" required>
+          <span class="material-icons toggle-password">visibility</span>
+        </div>
+
+        <label for="confirm">Confirmar contraseña</label>
+        <div class="password-field">
+          <input type="password" id="confirm" name="confirm" required>
+          <span class="material-icons toggle-password">visibility</span>
+        </div>
+
+        <p class="aviso">Al registrarte aceptas nuestra política de privacidad y protección de datos (LOPD).</p>
+
+        <button type="submit">Registrar</button>
+        <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+      </form>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Mi Proyecto Web</p>
+    </footer>
+  </div>
+    <script defer src="js/forms.js" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+mutation CreateUser($displayName: String!, $email: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user_insert(data: {displayName: $displayName, email: $email})
+}
+
+query GetCoursesForUser @auth(level: USER) {
+  courses(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    code
+    description
+  }
+}
+
+mutation CreateNote($courseId: UUID!, $assignmentId: UUID!, $content: String!) @auth(level: USER) {
+  note_insert(data: {courseId: $courseId, assignmentId: $assignmentId, content: $content, createdAt_expr: "request.time"})
+}
+
+query GetAssignment @auth(level: USER) {
+  assignments {
+      id
+      title
+      dueDate
+  }
+}

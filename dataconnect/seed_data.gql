@@ -1,0 +1,58 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This mutation is safe to expose to the public.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      displayName: "demouser1",
+      email: "demouser1@example.com"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      displayName: "demouser2",
+      email: "demouser2@example.com"
+    }
+  ])
+  course_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      code: "CS101",
+      name: "Introduction to Computer Science"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440003",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      code: "MATH201",
+      name: "Calculus II"
+    }
+  ])
+  assignment_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440004",
+      courseId: "650e8400-e29b-41d4-a716-446655440002",
+      title: "Assignment 1",
+      dueDate: "2024-03-15T12:00:00Z",
+      isCompleted: false
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440005",
+      courseId: "650e8400-e29b-41d4-a716-446655440003",
+      title: "Problem Set 3",
+      dueDate: "2024-03-22T12:00:00Z",
+      isCompleted: false
+    }
+  ])
+  note_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440006",
+      courseId: "650e8400-e29b-41d4-a716-446655440002",
+      content: "Remember to review Chapter 2",
+      createdAt: "2024-03-08T08:00:00Z"
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440007",
+      courseId: "650e8400-e29b-41d4-a716-446655440003",
+      content: "Pay attention to limits and continuity",
+      createdAt: "2024-03-08T09:00:00Z"
+    }
+  ])
+}
